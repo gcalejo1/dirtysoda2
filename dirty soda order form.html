@@ -1,0 +1,311 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirty Soda Room Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .form-container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        .form-subtitle {
+            font-size: 1rem;
+            color: #718096;
+        }
+        .flavor-section {
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .flavor-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+        .flavor-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .flavor-item input[type="radio"] {
+            margin-right: 0.75rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #a0aec0;
+            border-radius: 50%;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            outline: none;
+        }
+        .flavor-item input[type="radio"]:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+        .flavor-item input[type="radio"]:checked::after {
+            content: '';
+            display: block;
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: #ffffff;
+            border-radius: 50%;
+            margin: 0.25rem;
+        }
+        .flavor-label {
+            font-size: 1rem;
+            color: #4a5568;
+            flex-grow: 1;
+        }
+        .flavor-details {
+            font-size: 0.875rem;
+            color: #718096;
+            font-style: italic;
+        }
+        .base-options {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .base-option {
+            display: flex;
+            align-items: center;
+        }
+        .custom-select {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+            background-color: #f9fafb;
+            color: #4a5568;
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3e%3cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd' /%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #2d3748;
+            color: #ffffff;
+            border-radius: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+        .submit-button:hover {
+            background-color: #4a5568;
+        }
+        .form-field {
+            margin-bottom: 1.5rem;
+        }
+        .form-field label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        .form-field input, .form-field textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-field input:focus, .form-field textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <h1 class="form-title">Dirty Soda Room Service</h1>
+        <p class="form-subtitle">For the amazing teachers at our school!</p>
+    </div>
+
+    <form id="soda-form">
+        <!-- Name & Room Number -->
+        <div class="form-field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="E.g., Mrs. Smith" class="rounded-lg p-3 w-full" required>
+        </div>
+        <div class="form-field">
+            <label for="room">Room Number</label>
+            <input type="text" id="room" name="room" placeholder="E.g., B-12" class="rounded-lg p-3 w-full" required>
+        </div>
+
+        <!-- Flavor Selection -->
+        <div class="flavor-section">
+            <p class="flavor-title">Choose your dirty soda:</p>
+            <div class="space-y-4">
+                <div class="flavor-item">
+                    <input type="radio" id="island-escape" name="flavor" value="Island Escape" required>
+                    <label for="island-escape" class="flavor-label">
+                        Island Escape
+                        <span class="flavor-details block">Coke, Coconut Syrup, Lime, Half & Half</span>
+                    </label>
+                </div>
+                <div class="flavor-item">
+                    <input type="radio" id="the-doctors-order" name="flavor" value="The Doctor's Order">
+                    <label for="the-doctors-order" class="flavor-label">
+                        The Doctor's Order
+                        <span class="flavor-details block">Dr. Pepper, Coconut Syrup, Vanilla Syrup, Half & Half</span>
+                    </label>
+                </div>
+                <div class="flavor-item">
+                    <input type="radio" id="sunshine-spritzer" name="flavor" value="Sunshine Spritzer">
+                    <label for="sunshine-spritzer" class="flavor-label">
+                        Sunshine Spritzer
+                        <span class="flavor-details block">Mountain Dew, Mango Syrup, Pineapple Syrup, Coconut Cream</span>
+                    </label>
+                </div>
+                <div class="flavor-item">
+                    <input type="radio" id="red-velvet-rush" name="flavor" value="Red Velvet Rush">
+                    <label for="red-velvet-rush" class="flavor-label">
+                        Red Velvet Rush
+                        <span class="flavor-details block">Coca-Cola Cherry, Lime Juice, Half & Half</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soda Base Options -->
+        <div class="flavor-section" id="soda-base-options">
+            <p class="flavor-title">Choose your soda base:</p>
+            <div class="base-options">
+                <div class="base-option" id="regular-option">
+                    <input type="radio" id="regular-soda" name="soda_base" value="regular" required checked>
+                    <label for="regular-soda" class="flavor-label">Regular</label>
+                </div>
+                <div class="base-option" id="diet-option" style="display: none;">
+                    <input type="radio" id="diet-zero" name="soda_base" value="diet/zero sugar">
+                    <label for="diet-zero" class="flavor-label">Diet / Zero Sugar</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Requests -->
+        <div class="form-field">
+            <label for="notes">Special Requests (Optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="E.g., Less half & half, extra lime, etc." class="rounded-lg p-3 w-full"></textarea>
+        </div>
+
+        <button type="submit" class="submit-button">Place My Order</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('soda-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Collect form data
+        const name = document.getElementById('name').value;
+        const room = document.getElementById('room').value;
+        const flavor = document.querySelector('input[name="flavor"]:checked').value;
+        const sodaBase = document.querySelector('input[name="soda_base"]:checked').value;
+        const notes = document.getElementById('notes').value;
+        
+        // Create the CSV data
+        const headers = ['Name', 'Room Number', 'Flavor', 'Soda Base', 'Special Requests'];
+        const values = [name, room, flavor, sodaBase, notes];
+
+        const csvContent = headers.join(',') + '\n' + values.join(',');
+
+        // Create a data URI for the CSV file
+        const encodedUri = encodeURI("data:text/csv;charset=utf-8," + csvContent);
+
+        // Create a temporary link element to trigger the download
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "dirty_soda_order.csv");
+        document.body.appendChild(link);
+
+        // Click the link to start the download
+        link.click();
+
+        // Clean up the temporary link
+        document.body.removeChild(link);
+
+        // Show a success message
+        const messageBox = document.createElement('div');
+        messageBox.className = 'fixed inset-0 flex items-center justify-center p-4 bg-gray-800 bg-opacity-75 z-50';
+        messageBox.innerHTML = `
+            <div class="bg-white rounded-xl p-8 shadow-2xl max-w-sm w-full text-center">
+                <h3 class="font-bold text-lg mb-4">Order Placed!</h3>
+                <p class="text-gray-700">A CSV file has been downloaded. You can open it with Excel.</p>
+                <div class="flex justify-center mt-6">
+                    <button id="close-message" class="bg-blue-500 text-white font-semibold py-2 px-6 rounded-full hover:bg-blue-600 transition">OK</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(messageBox);
+        
+        document.getElementById('close-message').addEventListener('click', () => {
+            document.body.removeChild(messageBox);
+            // Optional: Clear the form after submission
+            document.getElementById('soda-form').reset();
+        });
+    });
+
+    document.querySelectorAll('input[name="flavor"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const selectedFlavor = this.value;
+            const dietOption = document.getElementById('diet-option');
+            const dietInput = document.getElementById('diet-zero');
+            const regularInput = document.getElementById('regular-soda');
+
+            if (selectedFlavor === 'Island Escape' || selectedFlavor === 'Red Velvet Rush') {
+                // Show the diet option for Coke-based drinks
+                dietOption.style.display = 'flex';
+                dietInput.required = true;
+            } else {
+                // Hide the diet option for other drinks
+                dietOption.style.display = 'none';
+                dietInput.required = false;
+                // Ensure the regular soda is selected
+                regularInput.checked = true;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
